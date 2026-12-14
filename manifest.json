@@ -1,22 +1,11 @@
 {
-  "edicao": "1.0.0",
-  "data": "2026-12-13",
+  "edicao": "1.0.1",
+  "data": "2026-12-14",
   "neoforge": "neoforge-21.1.267",
   "novidades": [
-    "Bem-vindos ao Bostil! Pack novo, feito do zero no Minecraft 1.21.1.",
-    "Nossos mods: Plantio (plantas e genes), Estações, Nutrição, BostilCore e a Caixinha de Som (JBL).",
-    "Comida pesa: lanche x refeição, 5 nutrientes, validade e pratos com buff. Tudo explicado no Almanaque.",
-    "Colha com a mão vazia, a enxada ou a foice do Silent Gear: colhe e replanta. A colheitadeira do Create também.",
-    "Regiões de Perigo: quanto mais longe de casa, mais forte o mob e melhor o saque. O nível aparece ao entrar e no minimapa.",
-    "Cada mod de mobs tem a sua região. Born in Chaos entrou, com uns 30 mobs noturnos e chefes.",
-    "Livro de Missões: 99 missões que guiam pelo pack, com recompensa. Abre pelo botão do inventário.",
-    "Morph: cada bicho voa no seu ritmo; bicho com mãos minera e abre portas, mas não usa arma.",
-    "Aldeões e guardas sempre com Resistência e Regeneração. O Jade mostra o mob na mira até 16 blocos.",
-    "Raças do NeoOrigins, heróis do Thematic e do Integrated Superheroes, Morph e magia (Witchery, Pastel, Mahou Tsukai).",
-    "Tecnologia com Create, Oritech, Powah e AE2; mochilas Sophisticated (Shift+clique leva às costas); Silent Gear.",
-    "Mundo com Tectonic, BOP e Alex's Caves; dimensões Twilight, Aether, Eternal Starlight, Deeper and Darker e Enderscape.",
-    "Receitas no JEI; inventário com Inventory Tweaks. Shader Complementary incluso, desligado: Vídeo > Shader Packs.",
-    "Dica: nos argumentos de Java do launcher, ponha -XX:ReservedCodeCacheSize=512M -XX:MaxGCPauseMillis=30."
+    "Morph: o seletor de bichos aparece de novo ao rolar.",
+    "Bichos que não atacam (Elokosa, Stoneling, Toretoise, jaguatirica) saíram das Regiões de Perigo: travavam o servidor.",
+    "Amostra de sangue de aldeão (Gene X) pela metade nos baús da Hydra."
   ],
   "mods": [
     {
@@ -179,13 +168,13 @@
       "arquivo": "bostil-tela-1.0.1.jar",
       "pasta": "mods",
       "sha256": "801de424ce517c5a2792a639ff522657083ab6ec9eb737a0e78ca7ed03aae3d6",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.0/bostil-tela-1.0.1.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/bostil-tela-1.0.1.jar"
     },
     {
-      "arquivo": "bostilcore-1.0.10.jar",
+      "arquivo": "bostilcore-1.0.13.jar",
       "pasta": "mods",
-      "sha256": "46d8b134fe2a43c6c6682ffa70cb5e4bf14e573ee8e7b6e4735096f8565f8e0f",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.0/bostilcore-1.0.10.jar"
+      "sha256": "b2359d330edabb2ba2ebce3b24c244d99fc77dd221d4d32f92c7d5f0f5e99700",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/bostilcore-1.0.13.jar"
     },
     {
       "arquivo": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
@@ -209,7 +198,7 @@
       "arquivo": "caixinha-0.1.1.jar",
       "pasta": "mods",
       "sha256": "f8e9ad3eb5bf257fc4e1e34f74267cef091615062cce826eeda24716e7acf317",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.0/caixinha-0.1.1.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/caixinha-0.1.1.jar"
     },
     {
       "arquivo": "celestisynth-1.21.1-1.3.9.jar",
@@ -419,7 +408,7 @@
       "arquivo": "estacoes-1.0.8.jar",
       "pasta": "mods",
       "sha256": "9a26c4799c77db0c5c4b5d8568de1064e3f85e62a5eb88aeee8816d2a55799a3",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.0/estacoes-1.0.8.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/estacoes-1.0.8.jar"
     },
     {
       "arquivo": "eternalstarlight-0.9.2-hotfix-1.21.1-neoforge.jar",
@@ -935,7 +924,7 @@
       "arquivo": "nutricao-1.2.0.jar",
       "pasta": "mods",
       "sha256": "7577fbd936d17421e6edd0510bbef705fab5b2b3894b09fc74503f94ddac6fd2",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.0/nutricao-1.2.0.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/nutricao-1.2.0.jar"
     },
     {
       "arquivo": "oceansdelight-neoforge-1.0.4-1.21.1.jar",
@@ -1025,7 +1014,7 @@
       "arquivo": "plantio-1.2.5.jar",
       "pasta": "mods",
       "sha256": "da7d4d25cd942ee4d2240f3bcd889a263d622762d2d48a321910a3152b731f81",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.0/plantio-1.2.5.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/plantio-1.2.5.jar"
     },
     {
       "arquivo": "Platform-neoforge-1.21.1-1.4.2.jar",
@@ -1378,7 +1367,7 @@
     "ajustes-"
   ],
   "configs": {
-    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.0/bostil-config-1.0.0.zip",
-    "sha256": "a567b9ebd41d711a948aa72944beb0254588f0b62bbd01b955161373e83940ae"
+    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/bostil-config-1.0.1.zip",
+    "sha256": "8245ac3e72ccb5b20b5f970627062af2835d378a4137071bc0d10585483ca5ec"
   }
 }
