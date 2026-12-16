@@ -1,11 +1,22 @@
 {
-  "edicao": "1.0.1",
-  "data": "2026-12-14",
+  "edicao": "1.1.0",
+  "data": "2026-12-16",
   "neoforge": "neoforge-21.1.267",
   "novidades": [
-    "Morph: o seletor de bichos aparece de novo ao rolar.",
-    "Bichos que não atacam (Elokosa, Stoneling, Toretoise, jaguatirica) saíram das Regiões de Perigo: travavam o servidor.",
-    "Amostra de sangue de aldeão (Gene X) pela metade nos baús da Hydra."
+    "Mekanism (com Generators e Tools): máquinas, minérios, geradores e armaduras. Sem pasta nutritiva: fome é com a Nutrição.",
+    "Gases e químicos do Mekanism no ME do AE2 (Applied Mekanistics). Livro de Missões: capítulo Mekanism, 12 missões.",
+    "MineColonies: funde uma colônia. Cidadãos 47% mais rápidos (menos os guardas) e só param em tempestade.",
+    "O Fazendeiro da colônia cuida das nossas plantas: genes, época, rega, erva, praga e adubos. Veja \"Colônia\" no Almanaque.",
+    "Cidadãos aceitam os pratos do MineColonies; os invasores da colônia ficam fora das Regiões de Perigo.",
+    "Encantamento novo, com tomos (Apothic Enchanting). A mesa do Quark não toma mais o lugar da mesa normal.",
+    "EMI de volta, com o JEI por baixo: receitas do AE2 e do Pastel e o \"+\" nos terminais do AE2.",
+    "Just Enough Resources: altura de cada minério, drops de mob e saque de baú no EMI.",
+    "Qualquer baú, estante e escada de madeira nas receitas; um botão sobre o resultado escolhe qual sai (Polymorph).",
+    "Receita da Lancheira Estelar sempre à mostra no EMI e no Almanaque.",
+    "Itens não somem mais ao morrer fora da região do mod: tudo vai para a lápide.",
+    "Morph sem mãos: pedra e máquinas soltam o item, como com picareta de pedra. Criminosos do Thematic não atacam mais.",
+    "Caixinha: volume só seu em Opções > Música e sons; mudar o volume não para mais a música.",
+    "Entrada no mundo mais leve."
   ],
   "mods": [
     {
@@ -25,6 +36,12 @@
       "pasta": "mods",
       "sha256": "d296d55dc3f206ad841c1da0e0364516a1498a51e089a5aaed2372f5b96bf88e",
       "url": "https://edge.forgecdn.net/files/9817/268/AdvancedLootInfo-neoforge-1.21.1-2.6.0.jar"
+    },
+    {
+      "arquivo": "ae2utility-1.8.1.jar",
+      "pasta": "mods",
+      "sha256": "e54bc2c2093502115d2bc0e72a2100c75a4fa9789e83a97336e643a32a36acca",
+      "url": "https://edge.forgecdn.net/files/9538/182/ae2utility-1.8.1.jar"
     },
     {
       "arquivo": "ae2wtlib-19.5.1.jar",
@@ -69,10 +86,28 @@
       "url": "https://edge.forgecdn.net/files/10072/908/anthology-1.0.10-1.21.1-neoforge.jar"
     },
     {
+      "arquivo": "ApothicAttributes-1.21.1-2.11.0.jar",
+      "pasta": "mods",
+      "sha256": "17c42bb6dd5c0d820fe090e1bb5959578cd5ab7b70caf98a2a59b319fcc7e1ba",
+      "url": "https://edge.forgecdn.net/files/9006/294/ApothicAttributes-1.21.1-2.11.0.jar"
+    },
+    {
+      "arquivo": "ApothicEnchanting-1.21.1-1.6.4.jar",
+      "pasta": "mods",
+      "sha256": "aff9837f45c1c981d47a9e60b780c37a151ef881937faf5f72092895104c8bbb",
+      "url": "https://edge.forgecdn.net/files/9095/862/ApothicEnchanting-1.21.1-1.6.4.jar"
+    },
+    {
       "arquivo": "appleskin-neoforge-mc1.21-3.0.9.jar",
       "pasta": "mods",
       "sha256": "38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df",
       "url": "https://edge.forgecdn.net/files/7854/442/appleskin-neoforge-mc1.21-3.0.9.jar"
+    },
+    {
+      "arquivo": "Applied-Mekanistics-1.6.3.jar",
+      "pasta": "mods",
+      "sha256": "8946fea39451dbce8e709dedbef40a52ba337bdf7a25ac0c4b503800b1bf0773",
+      "url": "https://edge.forgecdn.net/files/7096/962/Applied-Mekanistics-1.6.3.jar"
     },
     {
       "arquivo": "appliedenergistics2-19.2.20.jar",
@@ -159,6 +194,12 @@
       "url": "https://edge.forgecdn.net/files/8288/121/BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar"
     },
     {
+      "arquivo": "blockui-1.0.209-1.21.1.jar",
+      "pasta": "mods",
+      "sha256": "eec023231b21a606306cac6c588b5b07f51741f5e5bc831dba709d52332b82ab",
+      "url": "https://edge.forgecdn.net/files/7541/336/blockui-1.0.209-1.21.1.jar"
+    },
+    {
       "arquivo": "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
       "pasta": "mods",
       "sha256": "a0271a24db8622434d9573c5e789d451a05c9211173885049284e1911e2499c7",
@@ -168,13 +209,13 @@
       "arquivo": "bostil-tela-1.0.1.jar",
       "pasta": "mods",
       "sha256": "801de424ce517c5a2792a639ff522657083ab6ec9eb737a0e78ca7ed03aae3d6",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/bostil-tela-1.0.1.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/bostil-tela-1.0.1.jar"
     },
     {
-      "arquivo": "bostilcore-1.0.13.jar",
+      "arquivo": "bostilcore-1.0.25.jar",
       "pasta": "mods",
-      "sha256": "b2359d330edabb2ba2ebce3b24c244d99fc77dd221d4d32f92c7d5f0f5e99700",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/bostilcore-1.0.13.jar"
+      "sha256": "4f676955ece1a811adbfb2d80c5e880e5e45b4050b9fd31733b843d5ced664da",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/bostilcore-1.0.25.jar"
     },
     {
       "arquivo": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
@@ -195,10 +236,10 @@
       "url": "https://edge.forgecdn.net/files/9344/813/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar"
     },
     {
-      "arquivo": "caixinha-0.1.1.jar",
+      "arquivo": "caixinha-0.1.3.jar",
       "pasta": "mods",
-      "sha256": "f8e9ad3eb5bf257fc4e1e34f74267cef091615062cce826eeda24716e7acf317",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/caixinha-0.1.1.jar"
+      "sha256": "19c5be4a6ea18bc0d23b7e2c1487fb7530a99e16d07311b9e6e564421a69fe0d",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/caixinha-0.1.3.jar"
     },
     {
       "arquivo": "celestisynth-1.21.1-1.3.9.jar",
@@ -339,6 +380,12 @@
       "url": "https://edge.forgecdn.net/files/9916/373/DoggyTalentsNext-1.21.1-1.19.3.jar"
     },
     {
+      "arquivo": "domum-ornamentum-1.0.231-main.jar",
+      "pasta": "mods",
+      "sha256": "04c0c902bdbcbd48e38bee5a323907ae0b7b7db4ff4a3e4da7c45334b65610a1",
+      "url": "https://edge.forgecdn.net/files/7789/217/domum-ornamentum-1.0.231-main.jar"
+    },
+    {
       "arquivo": "DramaticDoors-NeoQuiFab-1.21.1-3.3.3.jar",
       "pasta": "mods",
       "sha256": "356bc490aeabd4ccc45962bfdfb3c68b59dd7b7effd0bfec205fbda8f859879c",
@@ -361,6 +408,12 @@
       "pasta": "mods",
       "sha256": "5deb92540de983319693e8022ad9389052f31f60c81440bfca29bcc8000a6759",
       "url": "https://edge.forgecdn.net/files/8707/151/ElysiumAPI-1.21.1-2.0.1.jar"
+    },
+    {
+      "arquivo": "emi-1.1.24+1.21.1+neoforge.jar",
+      "pasta": "mods",
+      "sha256": "b68691f94f0727fc517cac2ab55bd6658d1179cc8cc715fe610b60c37469bc4c",
+      "url": "https://edge.forgecdn.net/files/8081/408/emi-1.1.24%2B1.21.1%2Bneoforge.jar"
     },
     {
       "arquivo": "endermanoverhaul-neoforge-1.21.1-2.0.3.jar",
@@ -408,7 +461,7 @@
       "arquivo": "estacoes-1.0.8.jar",
       "pasta": "mods",
       "sha256": "9a26c4799c77db0c5c4b5d8568de1064e3f85e62a5eb88aeee8816d2a55799a3",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/estacoes-1.0.8.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/estacoes-1.0.8.jar"
     },
     {
       "arquivo": "eternalstarlight-0.9.2-hotfix-1.21.1-neoforge.jar",
@@ -687,6 +740,12 @@
       "url": "https://edge.forgecdn.net/files/7738/312/jupiter-2.3.7-1.21.1-neoforge.jar"
     },
     {
+      "arquivo": "JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar",
+      "pasta": "mods",
+      "sha256": "5f7073a3412817bad8bd035318d7d192e8d1d33d96d4ae18f00ecacad02f1f35",
+      "url": "https://cdn.modrinth.com/data/uEfK2CXF/versions/pTW8XhMJ/JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar"
+    },
+    {
       "arquivo": "justenoughthreads-0.14.10-1.21.1.jar",
       "pasta": "mods",
       "sha256": "2362947b694e665e4d056d9177545624c37e09cc5f4363f7d8523b79ee116299",
@@ -819,10 +878,34 @@
       "url": "https://edge.forgecdn.net/files/7256/148/mcw-trapdoors-1.1.5-mc1.21.1neoforge.jar"
     },
     {
+      "arquivo": "Mekanism-1.21.1-10.7.19.85.jar",
+      "pasta": "mods",
+      "sha256": "004dbc9f3106f4d192aeaa1ee1190dd16ec9ca8059ed3d093b80034f4c574f43",
+      "url": "https://edge.forgecdn.net/files/7904/58/Mekanism-1.21.1-10.7.19.85.jar"
+    },
+    {
+      "arquivo": "MekanismGenerators-1.21.1-10.7.19.85.jar",
+      "pasta": "mods",
+      "sha256": "0e5783b111e756f27b48c62b2f0e02fff750c77f7985ff809bfadc5f444ba4ac",
+      "url": "https://edge.forgecdn.net/files/7904/61/MekanismGenerators-1.21.1-10.7.19.85.jar"
+    },
+    {
+      "arquivo": "MekanismTools-1.21.1-10.7.19.85.jar",
+      "pasta": "mods",
+      "sha256": "e1dbca7d70df150101da535f6ab4b165a2e402fde830d34df75b58d9aad24dd8",
+      "url": "https://edge.forgecdn.net/files/7904/62/MekanismTools-1.21.1-10.7.19.85.jar"
+    },
+    {
       "arquivo": "mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.7.1.jar",
       "pasta": "mods",
       "sha256": "1d01f5796b9ae5040ce59eee5908a6e1ef3ce84e0a77f95b2f8d3b66f5de6742",
       "url": "https://edge.forgecdn.net/files/9701/162/mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.7.1.jar"
+    },
+    {
+      "arquivo": "minecolonies-1.1.1420-1.21.1.jar",
+      "pasta": "mods",
+      "sha256": "7afee521fbe6787eda14647542e926210eb528a3da79b4729aca08507d92cc9e",
+      "url": "https://edge.forgecdn.net/files/9624/268/minecolonies-1.1.1420-1.21.1.jar"
     },
     {
       "arquivo": "modernfix-neoforge-5.28.0-mc1.21.1.jar",
@@ -879,6 +962,12 @@
       "url": "https://edge.forgecdn.net/files/7760/267/mowziesmobs-1.21.1-1.8.2.jar"
     },
     {
+      "arquivo": "multipiston-1.2.58-1.21.1.jar",
+      "pasta": "mods",
+      "sha256": "7ca26db4648589b7f76694c249d5096c0c0afb7615fe6adf9f638c6c825c15e7",
+      "url": "https://edge.forgecdn.net/files/7097/877/multipiston-1.2.58-1.21.1.jar"
+    },
+    {
       "arquivo": "MutantMonsters-v21.1.1-1.21.1-NeoForge.jar",
       "pasta": "mods",
       "sha256": "1e20340a6642dcd6e43399292825f8cd84a079e0b917e36cf7341e787b626a4f",
@@ -921,10 +1010,10 @@
       "url": "https://edge.forgecdn.net/files/9396/193/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar"
     },
     {
-      "arquivo": "nutricao-1.2.0.jar",
+      "arquivo": "nutricao-1.2.2.jar",
       "pasta": "mods",
-      "sha256": "7577fbd936d17421e6edd0510bbef705fab5b2b3894b09fc74503f94ddac6fd2",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/nutricao-1.2.0.jar"
+      "sha256": "1509aa5209deb76b2215bba1aaff4e678b81c74d41b47aa086ac13cf5976fe2d",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/nutricao-1.2.2.jar"
     },
     {
       "arquivo": "oceansdelight-neoforge-1.0.4-1.21.1.jar",
@@ -1011,10 +1100,10 @@
       "url": "https://edge.forgecdn.net/files/9153/39/Placebo-1.21.1-9.9.4.jar"
     },
     {
-      "arquivo": "plantio-1.2.5.jar",
+      "arquivo": "plantio-1.2.8.jar",
       "pasta": "mods",
-      "sha256": "da7d4d25cd942ee4d2240f3bcd889a263d622762d2d48a321910a3152b731f81",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/plantio-1.2.5.jar"
+      "sha256": "642aec48ddb30dc80ebed077bb6cdc9ef1c0d0e7b5faaec4822496b93b74c1fc",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/plantio-1.2.8.jar"
     },
     {
       "arquivo": "Platform-neoforge-1.21.1-1.4.2.jar",
@@ -1027,6 +1116,18 @@
       "pasta": "mods",
       "sha256": "dbe5de45f5cd60c0e5e47af14e6d564534a98456e973cf670cb881f6938eee92",
       "url": "https://edge.forgecdn.net/files/7389/814/player-animation-lib-forge-2.0.4%2B1.21.1.jar"
+    },
+    {
+      "arquivo": "polyeng-0.4.1.jar",
+      "pasta": "mods",
+      "sha256": "69e565dc00abc5881ccff6801c8a0817f479eaf871d578aefd992b9b6614a2f9",
+      "url": "https://edge.forgecdn.net/files/5545/923/polyeng-0.4.1.jar"
+    },
+    {
+      "arquivo": "polymorph-neoforge-1.1.0+1.21.1.jar",
+      "pasta": "mods",
+      "sha256": "bec8118978adeb052de9c4eaf9a595830621d82515a764f32f9c8a4dd52ab94b",
+      "url": "https://edge.forgecdn.net/files/6794/589/polymorph-neoforge-1.1.0%2B1.21.1.jar"
     },
     {
       "arquivo": "Powah-6.2.10.jar",
@@ -1203,6 +1304,18 @@
       "url": "https://edge.forgecdn.net/files/6995/432/StorageDrawers-neoforge-1.21.1-13.11.4.jar"
     },
     {
+      "arquivo": "structurize-1.0.840-1.21.1.jar",
+      "pasta": "mods",
+      "sha256": "604a4671b401ca40d0ead6547cfbcb58c37efccd1dc88f4d703e064671999e1b",
+      "url": "https://edge.forgecdn.net/files/9680/37/structurize-1.0.840-1.21.1.jar"
+    },
+    {
+      "arquivo": "stylecolonies-1.15.68-1.21.1.jar",
+      "pasta": "mods",
+      "sha256": "c5a6075394a7e83b26f843e266f17762272b640ba5e7cff0f0d1860f058e3b62",
+      "url": "https://edge.forgecdn.net/files/9447/179/stylecolonies-1.15.68-1.21.1.jar"
+    },
+    {
       "arquivo": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
       "pasta": "mods",
       "sha256": "d2ba7b839a2268e4e223457e813d11aa2476c3bf708a7bba691d8fc851778a4b",
@@ -1255,6 +1368,12 @@
       "pasta": "mods",
       "sha256": "a14397c847899e7567c2810434a911be4b1e5cb89c51a6bd91fb6f30735e2996",
       "url": "https://edge.forgecdn.net/files/8064/581/tlc-neoforge-1.21.1-2.1.0.jar"
+    },
+    {
+      "arquivo": "towntalk-1.2.0.jar",
+      "pasta": "mods",
+      "sha256": "98139f54cc0f6f4be6d7fa8927cd170df8b14545ae04643436dbd48517589eb4",
+      "url": "https://edge.forgecdn.net/files/5653/504/towntalk-1.2.0.jar"
     },
     {
       "arquivo": "trashslot-neoforge-1.21.1-21.1.11.jar",
@@ -1367,7 +1486,7 @@
     "ajustes-"
   ],
   "configs": {
-    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.0.1/bostil-config-1.0.1.zip",
-    "sha256": "8245ac3e72ccb5b20b5f970627062af2835d378a4137071bc0d10585483ca5ec"
+    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/bostil-config-1.1.0.zip",
+    "sha256": "38e06cc767e081a0af5f2ea77f6b02c9641e9cebc76bd257654b5682412783be"
   }
 }
