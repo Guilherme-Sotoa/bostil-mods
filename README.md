@@ -14,8 +14,8 @@ Modpack do Guilherme e dos amigos (Minecraft 1.21.1, NeoForge). Aqui ficam o ins
 
 ## Edição nova (atualizar)
 
-1. **Feche o Minecraft.**
-2. Dê dois cliques no `Atualizar.bat`. Ele sempre busca a versão mais nova de si mesmo.
+1. Dê dois cliques no `Atualizar.bat`, **com o jogo aberto ou fechado**. Ele sempre busca a versão mais nova de si mesmo.
+2. Com o jogo aberto: pode continuar jogando. Ele baixa tudo e avisa; **deixe a janela dele aberta** e, quando quiser, feche o jogo. A troca é feita sozinha assim que o jogo fecha.
 3. Espere o "Tudo certo!" e abra o jogo.
 
 **Não use "Atualizar" no app do CurseForge para o Bostil**: ele pode trocar mods por versões que o pack não usa. Quem cuida das versões é o `Atualizar.bat`.
@@ -24,13 +24,13 @@ Modpack do Guilherme e dos amigos (Minecraft 1.21.1, NeoForge). Aqui ficam o ins
 
 - Acha sozinho a instalação do Bostil no CurseForge (se tiver mais de uma, pergunta; se não achar, pede a pasta).
 - Confere cada mod pela assinatura (sha256): o que está em dia, pula; o que falta ou mudou, baixa.
+- Com o Bostil aberto, só baixa: nada na pasta do jogo muda até ele fechar. Fechar a janela do atualizador antes disso cancela sem estragar nada (é só rodar de novo).
 - **Não apaga nada.** Mod que saiu do pack vira `.jar.antigo` na mesma pasta (o jogo ignora).
 - A cada edição nova, põe as configs do pack por cima. As de cliente (vídeo, teclas, som, HUD, minimapa, shader, JEI, Jade) só vêm se você ainda não tiver o arquivo: o que você mudou fica como você deixou.
 - Mostra as novidades da edição no fim.
 
 ## Se der erro
 
-- **"O Minecraft está aberto"**: feche o jogo e tente de novo.
 - **"O Windows protegeu o computador" (SmartScreen)**: **Mais informações** > **Executar assim mesmo**. O `.bat` só roda o `atualizar.ps1` deste repositório; dá para abrir os dois no Bloco de Notas.
 - **"Não consegui ler a lista de mods"**: veja a internet e tente de novo.
 - **Algum mod com erro**: o resto fica instalado. Rode de novo; se repetir, mande o texto da janela para o Guilherme.
@@ -51,4 +51,5 @@ python tools/publicar.py --publicar  # cria a Release v<edição> e sobe o manif
 - Mod que saiu do pack: o atualizador aposenta sozinho (estava na lista anterior e não está na nova). Para pegar quem montou o pack de outro jeito, ponha o prefixo em `REMOVER` no `tools/publicar.py`.
 - Configs: tudo de `config/` e `defaultconfigs/`, menos cópias de segurança e o que é pessoal ou vem do YOSBR (`FORA_CAMINHOS`). As de cliente (`eh_cliente`, `CLIENTE_CAMINHOS`) vão em `cliente/` dentro do zip e só entram onde não existem.
 - O `atualizar.ps1` precisa continuar salvo em UTF-8 **com BOM**, e o `Atualizar.bat` com fim de linha CRLF.
+- Jogo aberto = o `logs\latest.log` da instância preso (o jogo segura esse arquivo enquanto roda); outra instância ou outro Java aberto não contam. `-SimularJogoAberto` finge o jogo aberto nos primeiros 15 s.
 - Teste local sem rede: `.\atualizar.ps1 -Instancia "<pasta>" -Manifesto "<manifest.json local>"` (as URLs do manifesto podem ser `file:///...`).

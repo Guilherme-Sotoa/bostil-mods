@@ -3,8 +3,9 @@
 param(
     [string]$Instancia = '',
     [string]$Manifesto = 'https://raw.githubusercontent.com/Guilherme-Sotoa/bostil-mods/main/manifest.json',
-    [switch]$SimularJogoAberto   # so para teste: finge que o Minecraft esta aberto
+    [switch]$SimularJogoAberto   # so para teste: finge que o Minecraft esta aberto nos primeiros 15 s
 )
+$fimSimulacao = (Get-Date).AddSeconds(15)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -40,19 +41,26 @@ function Aposentar($caminho) {
     return (Split-Path $alvo -Leaf)
 }
 
+# O jogo segura o logs\latest.log da instancia do comeco ao fim: se nao da para abrir
+# esse arquivo sozinho, o Bostil esta aberto (outra instancia ou outro Java aberto nao contam).
+function JogoAberto($inst) {
+    if ($SimularJogoAberto -and ((Get-Date) -lt $fimSimulacao)) { return $true }
+    $log = Join-Path $inst 'logs\latest.log'
+    if (-not (Test-Path -LiteralPath $log)) { return $false }
+    try {
+        $f = [IO.File]::Open($log, 'Open', 'Read', 'None')
+        $f.Close()
+        return $false
+    } catch {
+        return $true
+    }
+}
+
 Write-Host '=============================================' -ForegroundColor Cyan
 Write-Host '           Atualizador do Bostil' -ForegroundColor Cyan
 Write-Host '=============================================' -ForegroundColor Cyan
 
-# 1. Jogo aberto?
-if ($SimularJogoAberto -or (Get-Process -Name javaw -ErrorAction SilentlyContinue)) {
-    Titulo 'O Minecraft esta aberto.'
-    Erro 'Feche o jogo e rode este arquivo de novo.'
-    Erro 'Nada foi mexido.'
-    exit 2
-}
-
-# 2. Instancia: pasta do CurseForge com o BostilCore na pasta mods, ou com "Bostil" no nome.
+# 1. Instancia: pasta do CurseForge com o BostilCore na pasta mods, ou com "Bostil" no nome.
 $raizInstancias = Join-Path $env:USERPROFILE 'curseforge\minecraft\Instances'
 if ($Instancia -eq '') {
     $cands = @()
@@ -97,7 +105,13 @@ $tmp = Join-Path ([IO.Path]::GetTempPath()) ('bostil-' + [Guid]::NewGuid().ToStr
 New-Item -ItemType Directory -Path $tmp | Out-Null
 $falhas = 0
 try {
-    # 3. Manifesto
+    $abertoNoComeco = JogoAberto $Instancia
+    if ($abertoNoComeco) {
+        Titulo 'O Bostil esta aberto: pode continuar jogando.'
+        Write-Host '  Vou baixar tudo agora e trocar quando voce fechar o jogo.'
+    }
+
+    # 2. Manifesto
     $arqManifesto = Join-Path $tmp 'manifest.json'
     try {
         Baixar $Manifesto $arqManifesto
@@ -110,29 +124,64 @@ try {
     Titulo ('Edicao ' + $man.edicao + ' (' + @($man.mods).Count + ' arquivos)')
     if ($antes -and $antes.edicao) { Write-Host ('  Voce estava na ' + $antes.edicao + '.') }
 
-    # 4. Mods (e shaderpacks): confere cada um pelo sha256; baixa o que falta ou mudou.
-    $novos = 0; $emDia = 0
+    # 3. Mods (e shaderpacks): confere cada um pelo sha256; baixa o que falta ou mudou.
+    #    Tudo fica na pasta temporaria ate o jogo fechar.
+    $prontos = @(); $emDia = 0
     $total = @($man.mods).Count; $i = 0
     foreach ($m in $man.mods) {
         $i++
-        $pasta = Join-Path $Instancia $m.pasta
-        if (-not (Test-Path -LiteralPath $pasta)) { New-Item -ItemType Directory -Path $pasta | Out-Null }
-        $destino = Join-Path $pasta $m.arquivo
+        $destino = Join-Path (Join-Path $Instancia $m.pasta) $m.arquivo
         if ((Test-Path -LiteralPath $destino) -and ((Sha256 $destino) -eq $m.sha256)) { $emDia++; continue }
         Write-Host ('  [{0}/{1}] baixando {2}' -f $i, $total, $m.arquivo)
         $baixado = Join-Path $tmp ('dl-' + $i)
         try {
             Baixar $m.url $baixado
             if ((Sha256 $baixado) -ne $m.sha256) { throw 'o arquivo baixado nao confere (sha256)' }
-            if (Test-Path -LiteralPath $destino) { [void](Aposentar $destino) }
-            Move-Item -LiteralPath $baixado -Destination $destino
-            $novos++
+            $prontos += [pscustomobject]@{ baixado = $baixado; destino = $destino; arquivo = $m.arquivo }
         } catch {
             Erro ($m.arquivo + ': ' + $_.Exception.Message)
             $falhas++
         }
     }
-    Ok ('{0} em dia, {1} baixados' -f $emDia, $novos)
+    Ok ('{0} em dia, {1} baixados' -f $emDia, $prontos.Count)
+
+    $configOk = $antes -and ($antes.config -eq $man.edicao)
+    $zip = Join-Path $tmp 'config.zip'
+    $zipPronto = $false
+    if (-not $configOk) {
+        try {
+            Baixar $man.configs.url $zip
+            if ((Sha256 $zip) -ne $man.configs.sha256) { throw 'o zip baixado nao confere (sha256)' }
+            $zipPronto = $true
+        } catch {
+            Erro ('configs: ' + $_.Exception.Message)
+            $falhas++
+        }
+    }
+
+    # 4. Jogo aberto: espera fechar. Nada na instancia foi mexido ate aqui.
+    if (JogoAberto $Instancia) {
+        Titulo 'Tudo baixado. Agora e so FECHAR O JOGO quando quiser.'
+        Write-Host '  Deixe esta janela aberta: a troca e feita sozinha assim que o jogo fechar.'
+        Write-Host '  (Fechar esta janela antes cancela; e so rodar de novo depois.)'
+        do {
+            while (JogoAberto $Instancia) { Start-Sleep -Seconds 2 }
+            Start-Sleep -Seconds 2   # respiro para o jogo soltar os arquivos
+        } while (JogoAberto $Instancia)
+        Ok 'O jogo fechou. Trocando...'
+    }
+
+    foreach ($p in $prontos) {
+        try {
+            $pasta = Split-Path $p.destino -Parent
+            if (-not (Test-Path -LiteralPath $pasta)) { New-Item -ItemType Directory -Path $pasta | Out-Null }
+            if (Test-Path -LiteralPath $p.destino) { [void](Aposentar $p.destino) }
+            Move-Item -LiteralPath $p.baixado -Destination $p.destino
+        } catch {
+            Erro ($p.arquivo + ': ' + $_.Exception.Message)
+            $falhas++
+        }
+    }
 
     # 5. O que saiu do pack: estava na lista anterior e nao esta na nova, ou comeca com um prefixo de "remover".
     $agora = @{}
@@ -155,13 +204,9 @@ try {
     }
 
     # 6. Configs do pack: as de servidor vao por cima a cada edicao nova; as de cliente so para quem nao tem.
-    $configOk = $antes -and ($antes.config -eq $man.edicao)
-    if (-not $configOk) {
+    if ($zipPronto) {
         Titulo 'Configs do pack'
-        $zip = Join-Path $tmp 'config.zip'
         try {
-            Baixar $man.configs.url $zip
-            if ((Sha256 $zip) -ne $man.configs.sha256) { throw 'o zip baixado nao confere (sha256)' }
             $arq = [IO.Compression.ZipFile]::OpenRead($zip)
             $n = 0
             try {
