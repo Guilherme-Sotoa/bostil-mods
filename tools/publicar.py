@@ -53,7 +53,30 @@ FORA_CAMINHOS = (
     "config/xaerohud.txt", "config/jei/world", "config/spark/", "config/chunky/tasks", "config/sodium-fingerprint.json",
     "config/libipn", "config/ajustes-common.toml",
     "config/bostilcore-client.toml",  # painelDoLivro = true só no DEV (painel do Livro em teste, 17/12/2026)
+    # progresso e dados do Guilherme, nao sao config
+    "config/thematic/discoveries.json", "config/thematic/guide_state.json", "config/control_freak/player.json",
 )
+
+# Configs de cliente (gosto de cada um: volume, teclas, HUD, telas, graficos). Vao no zip em "cliente/" e o
+# atualizador so as poe para quem ainda nao tem o arquivo; nunca sobrescreve (pedido do Guilherme, 18/12/2026).
+CLIENTE_CAMINHOS = (
+    "config/MouseTweaks.cfg", "config/dynamic_fps.json", "config/betterclouds-v1.json", "config/betterfog/",
+    "config/entityculling.json", "config/immediatelyfast.json", "config/lambdynlights.toml",
+    "config/notenoughanimations.json", "config/iris-excluded.json", "config/jade/", "config/emi.css",
+    "config/enhanced_bes.properties", "config/badoptimizations.txt", "config/sound_physics_remastered/",
+    "config/transition.json", "config/trender.json", "config/sizeable_foliage.properties",
+    "config/sodium-mixins.properties", "config/fzzy_config/", "config/control_freak/", "config/gnetum.json",
+    "config/mezz_config/", "config/mezz_config_gui/", "config/crash_assistant/", "config/better_lib_popups.json",
+    "config/gear_balancer/ui.json", "config/simplytooltips/", "config/neoorigins/hud.json",
+    "config/inventoryprofilesnext/", "config/creativecore-client.json",
+)
+
+
+def eh_cliente(rel):
+    nome = rel.rsplit("/", 1)[-1].lower()
+    if "client" in nome or "/client/" in rel.lower():
+        return True
+    return any(rel == c or rel.startswith(c.rstrip("/") + "/") for c in CLIENTE_CAMINHOS)
 
 
 def sha(caminho, alg="sha256"):
@@ -117,7 +140,7 @@ def configs_do_pack():
             if not p.is_file():
                 continue
             rel = p.relative_to(INSTANCIA).as_posix()
-            if p.name.endswith(FORA_SUFIXOS) or any(t in p.name for t in FORA_TRECHOS):
+            if p.name.endswith(FORA_SUFIXOS) or any(t in parte for parte in rel.split("/") for t in FORA_TRECHOS):
                 continue
             if any(rel == c or rel.startswith(c.rstrip("/") + "/") for c in FORA_CAMINHOS):
                 continue
@@ -166,7 +189,7 @@ def montar():
     zip_config = DIST / f"bostil-config-{edicao}.zip"
     with zipfile.ZipFile(zip_config, "w", zipfile.ZIP_DEFLATED) as z:
         for p, rel in configs:
-            z.write(p, rel)
+            z.write(p, ("cliente/" + rel) if eh_cliente(rel) else rel)
 
     cf_manifest = {
         "minecraft": {"version": MINECRAFT, "modLoaders": [{"id": loader, "primary": True}]},
@@ -196,7 +219,8 @@ def montar():
     }
     (DIST / "manifest.json").write_text(json.dumps(manifesto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Edicao {edicao} ({loader}): {len(itens)} arquivos ({len(cf_files)} do CurseForge, "
-          f"{len(nossos)} nossos, {len(overrides) - len(nossos)} de fora), {len(configs)} configs")
+          f"{len(nossos)} nossos, {len(overrides) - len(nossos)} de fora), {len(configs)} configs "
+          f"({sum(eh_cliente(r) for _, r in configs)} de cliente, so para quem nao tem)")
     print(f"  {zip_cf.name}: {zip_cf.stat().st_size // 1024} KB; {zip_config.name}: {zip_config.stat().st_size // 1024} KB")
     return edicao, novidades
 

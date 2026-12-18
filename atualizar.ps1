@@ -154,7 +154,7 @@ try {
         if (Test-Path -LiteralPath $c) { Aviso ('saiu do pack: ' + (Split-Path $c -Leaf) + ' -> ' + (Aposentar $c)) }
     }
 
-    # 6. Configs do pack: postas por cima a cada edicao nova (as pessoais, como video e minimapa, nao vem junto).
+    # 6. Configs do pack: as de servidor vao por cima a cada edicao nova; as de cliente so para quem nao tem.
     $configOk = $antes -and ($antes.config -eq $man.edicao)
     if (-not $configOk) {
         Titulo 'Configs do pack'
@@ -167,7 +167,11 @@ try {
             try {
                 foreach ($e in $arq.Entries) {
                     if ($e.FullName.EndsWith('/')) { continue }
-                    $alvo = Join-Path $Instancia ($e.FullName -replace '/', '\')
+                    # Config de cliente (gosto de cada um): so entra se o arquivo ainda nao existe.
+                    $cliente = $e.FullName.StartsWith('cliente/')
+                    $rel = $(if ($cliente) { $e.FullName.Substring(8) } else { $e.FullName })
+                    $alvo = Join-Path $Instancia ($rel -replace '/', '\')
+                    if ($cliente -and (Test-Path -LiteralPath $alvo)) { continue }
                     $dir = Split-Path $alvo -Parent
                     if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
                     [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $alvo, $true)

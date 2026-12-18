@@ -25,7 +25,7 @@ Modpack do Guilherme e dos amigos (Minecraft 1.21.1, NeoForge). Aqui ficam o ins
 - Acha sozinho a instalação do Bostil no CurseForge (se tiver mais de uma, pergunta; se não achar, pede a pasta).
 - Confere cada mod pela assinatura (sha256): o que está em dia, pula; o que falta ou mudou, baixa.
 - **Não apaga nada.** Mod que saiu do pack vira `.jar.antigo` na mesma pasta (o jogo ignora).
-- A cada edição nova, põe as configs do pack por cima. As pessoais (vídeo, teclas, minimapa, shader) não vêm junto: ficam como você deixou.
+- A cada edição nova, põe as configs do pack por cima. As de cliente (vídeo, teclas, som, HUD, minimapa, shader, JEI, Jade) só vêm se você ainda não tiver o arquivo: o que você mudou fica como você deixou.
 - Mostra as novidades da edição no fim.
 
 ## Se der erro
@@ -49,6 +49,6 @@ python tools/publicar.py --publicar  # cria a Release v<edição> e sobe o manif
 - A fonte é a instância **Bostil DEV** (pastas `mods`, `shaderpacks`, `config`, `defaultconfigs`) e o `minecraftinstance.json` dela (ids do CurseForge). A edição e as novidades vêm do BostilCore (`patchnotes.json` e `pt_br.json`) do repositório Bostil.
 - Mod do CurseForge vai pelo link do CDN dele; mod de fora (posto à mão) é procurado no Modrinth pelo sha1; os nossos vão como anexo da Release. Sem origem, o script para e diz qual.
 - Mod que saiu do pack: o atualizador aposenta sozinho (estava na lista anterior e não está na nova). Para pegar quem montou o pack de outro jeito, ponha o prefixo em `REMOVER` no `tools/publicar.py`.
-- Configs: tudo de `config/` e `defaultconfigs/`, menos cópias de segurança e o que é pessoal ou vem do YOSBR (`FORA_CAMINHOS`).
+- Configs: tudo de `config/` e `defaultconfigs/`, menos cópias de segurança e o que é pessoal ou vem do YOSBR (`FORA_CAMINHOS`). As de cliente (`eh_cliente`, `CLIENTE_CAMINHOS`) vão em `cliente/` dentro do zip e só entram onde não existem.
 - O `atualizar.ps1` precisa continuar salvo em UTF-8 **com BOM**, e o `Atualizar.bat` com fim de linha CRLF.
 - Teste local sem rede: `.\atualizar.ps1 -Instancia "<pasta>" -Manifesto "<manifest.json local>"` (as URLs do manifesto podem ser `file:///...`).
