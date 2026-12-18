@@ -1,22 +1,22 @@
 {
-  "edicao": "1.1.0",
-  "data": "2026-12-16",
+  "edicao": "1.1.1",
+  "data": "2026-12-17",
   "neoforge": "neoforge-21.1.267",
   "novidades": [
-    "Mekanism (com Generators e Tools): máquinas, minérios, geradores e armaduras. Sem pasta nutritiva: fome é com a Nutrição.",
-    "Gases e químicos do Mekanism no ME do AE2 (Applied Mekanistics). Livro de Missões: capítulo Mekanism, 12 missões.",
-    "MineColonies: funde uma colônia. Cidadãos 47% mais rápidos (menos os guardas) e só param em tempestade.",
-    "O Fazendeiro da colônia cuida das nossas plantas: genes, época, rega, erva, praga e adubos. Veja \"Colônia\" no Almanaque.",
-    "Cidadãos aceitam os pratos do MineColonies; os invasores da colônia ficam fora das Regiões de Perigo.",
-    "Encantamento novo, com tomos (Apothic Enchanting). A mesa do Quark não toma mais o lugar da mesa normal.",
-    "EMI de volta, com o JEI por baixo: receitas do AE2 e do Pastel e o \"+\" nos terminais do AE2.",
-    "Just Enough Resources: altura de cada minério, drops de mob e saque de baú no EMI.",
-    "Qualquer baú, estante e escada de madeira nas receitas; um botão sobre o resultado escolhe qual sai (Polymorph).",
-    "Receita da Lancheira Estelar sempre à mostra no EMI e no Almanaque.",
-    "Itens não somem mais ao morrer fora da região do mod: tudo vai para a lápide.",
-    "Morph sem mãos: pedra e máquinas soltam o item, como com picareta de pedra. Criminosos do Thematic não atacam mais.",
-    "Caixinha: volume só seu em Opções > Música e sons; mudar o volume não para mais a música.",
-    "Entrada no mundo mais leve."
+    "Sucos de viagem: suco de uva + pérola do End = Suco Errante, que leva a 3.000 blocos. Com uma colheita, vira Suco de Perigo 1 a 5.",
+    "O Suco de Perigo leva à região mais próxima daquele perigo. Sem lugar seguro para pousar, você fica com o suco.",
+    "Escolha de raça, classe e background nova: um salão medieval com molduras douradas, couro e a fonte do Minecraft.",
+    "Estações: o canto da tela mostra a estação e o dia em cores, o dia da semana e a hora do mundo.",
+    "Bordas da tela enfeitadas pela estação: flores, girassóis, folhas ou flocos de neve.",
+    "Mob armado mais justo: o tiro segue o perigo do lugar, não a arma. Uma rajada não mata mais num piscar.",
+    "Fazendeiro da colônia: faz uma tarefa de cada vez no campo todo, sem limite por dia, no dobro do ritmo dos outros.",
+    "Ele precisa de um regador e o enche sozinho na água. Enxada melhor acelera, até 6x com a de netherite.",
+    "Adubo escolhido na janela do Campo. O Composto do MineColonies vira Adubo Básico.",
+    "Calda contra praga desde a cabana 1, e o Campo espanta os corvos da plantação inteira.",
+    "O Fazendeiro avisa o que falta e quando a semente não dá mais tempo antes de a estação acabar.",
+    "Prefeitura: bebês, forasteiros e visitas na Taverna, cada um ligado ou desligado à parte.",
+    "Criminosos e Hydra do Thematic não nascem nas terras da colônia. O Elokosa não nasce mais.",
+    "CryptoFarm (mod novo): um rack de mineração que gasta energia e minera o item do disquete."
   ],
   "mods": [
     {
@@ -209,13 +209,13 @@
       "arquivo": "bostil-tela-1.0.1.jar",
       "pasta": "mods",
       "sha256": "801de424ce517c5a2792a639ff522657083ab6ec9eb737a0e78ca7ed03aae3d6",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/bostil-tela-1.0.1.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/bostil-tela-1.0.1.jar"
     },
     {
-      "arquivo": "bostilcore-1.0.25.jar",
+      "arquivo": "bostilcore-1.0.33.jar",
       "pasta": "mods",
-      "sha256": "4f676955ece1a811adbfb2d80c5e880e5e45b4050b9fd31733b843d5ced664da",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/bostilcore-1.0.25.jar"
+      "sha256": "0ae765424dd9431d885121e5c659fd8ab1f2bac696644e95df3c2fd8ea5ade1b",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/bostilcore-1.0.33.jar"
     },
     {
       "arquivo": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
@@ -239,7 +239,7 @@
       "arquivo": "caixinha-0.1.3.jar",
       "pasta": "mods",
       "sha256": "19c5be4a6ea18bc0d23b7e2c1487fb7530a99e16d07311b9e6e564421a69fe0d",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/caixinha-0.1.3.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/caixinha-0.1.3.jar"
     },
     {
       "arquivo": "celestisynth-1.21.1-1.3.9.jar",
@@ -336,6 +336,12 @@
       "pasta": "mods",
       "sha256": "e24c902f193de0cbc5b4f6c34e96dec7a980843c624bf089547a8114339398ab",
       "url": "https://edge.forgecdn.net/files/10169/585/crittersandcompanions-neoforge-1.21.1-2.7.1.jar"
+    },
+    {
+      "arquivo": "cryptofarm-0.1.2.jar",
+      "pasta": "mods",
+      "sha256": "59c2a81530c7741c93fb59370547011fcfbdeeedd4d1194ed1e0b99a85c2547c",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/cryptofarm-0.1.2.jar"
     },
     {
       "arquivo": "curios-neoforge-9.5.1+1.21.1.jar",
@@ -458,10 +464,10 @@
       "url": "https://edge.forgecdn.net/files/8837/503/epic-structures-dungeons-1.2.5.jar"
     },
     {
-      "arquivo": "estacoes-1.0.8.jar",
+      "arquivo": "estacoes-1.0.9.jar",
       "pasta": "mods",
-      "sha256": "9a26c4799c77db0c5c4b5d8568de1064e3f85e62a5eb88aeee8816d2a55799a3",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/estacoes-1.0.8.jar"
+      "sha256": "312c1e8d1ac71b69818e3d92c2c41958e3e0d53b52a108c2d1a9df24d2d474c4",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/estacoes-1.0.9.jar"
     },
     {
       "arquivo": "eternalstarlight-0.9.2-hotfix-1.21.1-neoforge.jar",
@@ -1010,10 +1016,10 @@
       "url": "https://edge.forgecdn.net/files/9396/193/notenoughanimations-neoforge-1.12.7-mc1.21.1.jar"
     },
     {
-      "arquivo": "nutricao-1.2.2.jar",
+      "arquivo": "nutricao-1.2.4.jar",
       "pasta": "mods",
-      "sha256": "1509aa5209deb76b2215bba1aaff4e678b81c74d41b47aa086ac13cf5976fe2d",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/nutricao-1.2.2.jar"
+      "sha256": "0d11127be1bdc569e83fda2fa5b0a5b236d63d80e9edfedd4d2df86527ad892b",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/nutricao-1.2.4.jar"
     },
     {
       "arquivo": "oceansdelight-neoforge-1.0.4-1.21.1.jar",
@@ -1100,10 +1106,10 @@
       "url": "https://edge.forgecdn.net/files/9153/39/Placebo-1.21.1-9.9.4.jar"
     },
     {
-      "arquivo": "plantio-1.2.8.jar",
+      "arquivo": "plantio-1.2.12.jar",
       "pasta": "mods",
-      "sha256": "642aec48ddb30dc80ebed077bb6cdc9ef1c0d0e7b5faaec4822496b93b74c1fc",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/plantio-1.2.8.jar"
+      "sha256": "6a6417a0d76f11552782415ce0eb48dcbb574e147a0e03e217a50a8ffc6a11c7",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/plantio-1.2.12.jar"
     },
     {
       "arquivo": "Platform-neoforge-1.21.1-1.4.2.jar",
@@ -1486,7 +1492,7 @@
     "ajustes-"
   ],
   "configs": {
-    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.0/bostil-config-1.1.0.zip",
-    "sha256": "38e06cc767e081a0af5f2ea77f6b02c9641e9cebc76bd257654b5682412783be"
+    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.1/bostil-config-1.1.1.zip",
+    "sha256": "024fc01fe5da4ba7c38d6b8674052152016aadd2df0d54c61625dbf2d5a92cf5"
   }
 }
