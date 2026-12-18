@@ -9,7 +9,7 @@ O que sai em dist/:
   - Bostil-<edicao>.zip         zip do CurseForge (Importar no app): mods do CurseForge pelo manifest.json,
                                  o resto (nossos jars, mods de fora do CurseForge e configs) em overrides/
   - bostil-config-<edicao>.zip  as configs do pack, que o atualizador poe por cima a cada edicao nova
-  - os nossos jars              (Plantio, Estacoes, Nutricao, BostilCore, Bostil Tela, Caixinha)
+  - os nossos jars              (Plantio, Estacoes, Nutricao, BostilCore, Bostil Tela, Caixinha, CryptoFarm)
   - manifest.json               lista completa do que o atualizador confere (url + sha256 de cada arquivo)
 
 Fonte da verdade: a instancia Bostil DEV (pasta mods e config) e o minecraftinstance.json dela (ids do CurseForge).
@@ -37,7 +37,7 @@ RECURSOS = BOSTIL / "bostilcore/src/main/resources"
 MINECRAFT = "1.21.1"
 
 # Os nossos jars (prefixo): vao na Release e no overrides/mods do zip.
-NOSSOS = ["plantio-", "estacoes-", "nutricao-", "bostilcore-", "bostil-tela-", "caixinha-"]
+NOSSOS = ["plantio-", "estacoes-", "nutricao-", "bostilcore-", "bostil-tela-", "caixinha-", "cryptofarm-"]
 
 # Mods que sairam do pack: o atualizador aposenta (vira .jar.antigo) qualquer jar que comece assim.
 REMOVER = [
@@ -52,6 +52,7 @@ FORA_CAMINHOS = (
     "config/iris.properties", "config/sodium-options.json", "config/particlerain", "config/xaero/",
     "config/xaerohud.txt", "config/jei/world", "config/spark/", "config/chunky/tasks", "config/sodium-fingerprint.json",
     "config/libipn", "config/ajustes-common.toml",
+    "config/bostilcore-client.toml",  # painelDoLivro = true só no DEV (painel do Livro em teste, 17/12/2026)
 )
 
 
