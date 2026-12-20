@@ -9,7 +9,7 @@ O que sai em dist/:
   - Bostil-<edicao>.zip         zip do CurseForge (Importar no app): mods do CurseForge pelo manifest.json,
                                  o resto (nossos jars, mods de fora do CurseForge e configs) em overrides/
   - bostil-config-<edicao>.zip  as configs do pack, que o atualizador poe por cima a cada edicao nova
-  - os nossos jars              (Plantio, Estacoes, Nutricao, BostilCore, Bostil Tela, Caixinha, CryptoFarm)
+  - os nossos jars              (Plantio, Estacoes, Nutricao, BostilCore, Bostil Tela, Caixinha, CryptoFarm, Bostil Ping)
   - manifest.json               lista completa do que o atualizador confere (url + sha256 de cada arquivo)
 
 Fonte da verdade: a instancia Bostil DEV (pasta mods e config) e o minecraftinstance.json dela (ids do CurseForge).
@@ -37,7 +37,7 @@ RECURSOS = BOSTIL / "bostilcore/src/main/resources"
 MINECRAFT = "1.21.1"
 
 # Os nossos jars (prefixo): vao na Release e no overrides/mods do zip.
-NOSSOS = ["plantio-", "estacoes-", "nutricao-", "bostilcore-", "bostil-tela-", "caixinha-", "cryptofarm-"]
+NOSSOS = ["plantio-", "estacoes-", "nutricao-", "bostilcore-", "bostil-tela-", "caixinha-", "cryptofarm-", "bostilping-"]
 
 # Mods que sairam do pack: o atualizador aposenta (vira .jar.antigo) qualquer jar que comece assim.
 REMOVER = [
