@@ -53,6 +53,7 @@ FORA_CAMINHOS = (
     "config/xaerohud.txt", "config/jei/world", "config/spark/", "config/chunky/tasks", "config/sodium-fingerprint.json",
     "config/libipn", "config/ajustes-common.toml",
     "config/bostilcore-client.toml",  # painelDoLivro = true só no DEV (painel do Livro em teste, 17/12/2026)
+    "config/cwb.json",  # Cubes Without Borders: modo de tela de cada um, o mod regrava ao fechar o jogo (20/12/2026)
     # progresso e dados do Guilherme, nao sao config
     "config/thematic/discoveries.json", "config/thematic/guide_state.json", "config/control_freak/player.json",
 )
