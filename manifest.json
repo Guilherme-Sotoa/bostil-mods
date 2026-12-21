@@ -1,10 +1,14 @@
 {
-  "edicao": "1.1.11",
-  "data": "2026-12-20",
+  "edicao": "1.1.12",
+  "data": "2026-12-21",
   "neoforge": "neoforge-21.1.267",
   "novidades": [
-    "Bostil Ping: agora é Shift + clique do scroll, e dá para trocar o botão em Opções > Controles.",
-    "O clique do scroll sozinho volta a pegar bloco."
+    "Aspersores: agora aceitam água dos canos do Create, do Mekanism, do Oritech e de outros mods.",
+    "O aspersor enche uma vez e não gasta. A nossa Bomba d'Água continua só para o Cano de Irrigação.",
+    "Estufa com problema não mata mais as plantas: elas param de crescer, e o chat diz o que consertar.",
+    "Até 4 blocos faltando não atrapalham a estufa, e cabos e canos podem atravessar a parede.",
+    "O arroz do Farmer's Delight aceita adubo por 14 dias: clique no pé, na espiga ou na terra embaixo.",
+    "A Bomba d'Água não abre mais buracos no desenho do chão e das paredes em volta."
   ],
   "mods": [
     {
@@ -209,19 +213,19 @@
       "arquivo": "bostil-tela-1.0.1.jar",
       "pasta": "mods",
       "sha256": "801de424ce517c5a2792a639ff522657083ab6ec9eb737a0e78ca7ed03aae3d6",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/bostil-tela-1.0.1.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/bostil-tela-1.0.1.jar"
     },
     {
-      "arquivo": "bostilcore-1.0.48.jar",
+      "arquivo": "bostilcore-1.0.49.jar",
       "pasta": "mods",
-      "sha256": "a14f254725ec3785de3a5fead6dc84bc37c54f87cc6a7eda67626cb8a4bf0764",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/bostilcore-1.0.48.jar"
+      "sha256": "655163c4050817985374f8aa628411e2ba47a5c963d00a6459dff14264515d25",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/bostilcore-1.0.49.jar"
     },
     {
       "arquivo": "bostilping-1.0.1.jar",
       "pasta": "mods",
       "sha256": "aac83a4cb70b8629a69668aae6d2825833e8b0f2e10be22e890b166fcac75b7e",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/bostilping-1.0.1.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/bostilping-1.0.1.jar"
     },
     {
       "arquivo": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
@@ -245,7 +249,7 @@
       "arquivo": "caixinha-0.1.6.jar",
       "pasta": "mods",
       "sha256": "05e541f25afaf2d7f33afa2bd6bf6efafb48779ff013e5ecbf22f4505d9804c6",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/caixinha-0.1.6.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/caixinha-0.1.6.jar"
     },
     {
       "arquivo": "celestisynth-1.21.1-1.3.9.jar",
@@ -347,7 +351,7 @@
       "arquivo": "cryptofarm-0.1.5.jar",
       "pasta": "mods",
       "sha256": "6ac2ef04886cbde6a80831dd985e96177f85813399c983431eae9e16a646b452",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/cryptofarm-0.1.5.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/cryptofarm-0.1.5.jar"
     },
     {
       "arquivo": "curios-neoforge-9.5.1+1.21.1.jar",
@@ -476,10 +480,10 @@
       "url": "https://edge.forgecdn.net/files/8837/503/epic-structures-dungeons-1.2.5.jar"
     },
     {
-      "arquivo": "estacoes-1.0.9.jar",
+      "arquivo": "estacoes-1.0.10.jar",
       "pasta": "mods",
-      "sha256": "312c1e8d1ac71b69818e3d92c2c41958e3e0d53b52a108c2d1a9df24d2d474c4",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/estacoes-1.0.9.jar"
+      "sha256": "1e3e90e5c0eb690d89428cfa5b691d7871c05c6c4b93b438bc2016d9698cc116",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/estacoes-1.0.10.jar"
     },
     {
       "arquivo": "eternalstarlight-0.9.2-hotfix-1.21.1-neoforge.jar",
@@ -1043,7 +1047,7 @@
       "arquivo": "nutricao-1.2.5.jar",
       "pasta": "mods",
       "sha256": "d467537a24fd761a5ca558e40ae40fe28809593a25fe3f6886139628819e112c",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/nutricao-1.2.5.jar"
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/nutricao-1.2.5.jar"
     },
     {
       "arquivo": "oceansdelight-neoforge-1.0.4-1.21.1.jar",
@@ -1130,10 +1134,10 @@
       "url": "https://edge.forgecdn.net/files/9153/39/Placebo-1.21.1-9.9.4.jar"
     },
     {
-      "arquivo": "plantio-1.2.15.jar",
+      "arquivo": "plantio-1.2.18.jar",
       "pasta": "mods",
-      "sha256": "f4139c8c3e4b2b6c7d58236960eea1a160325988131c10a73686c278d922cafe",
-      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/plantio-1.2.15.jar"
+      "sha256": "afac43bf9210a9435b9671233126c682814b04ba8564cea108f2f472de824ff9",
+      "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/plantio-1.2.18.jar"
     },
     {
       "arquivo": "Platform-neoforge-1.21.1-1.4.2.jar",
@@ -1516,7 +1520,7 @@
     "ajustes-"
   ],
   "configs": {
-    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.11/bostil-config-1.1.11.zip",
-    "sha256": "d14f4bc0642e795b3b4d89af486896f85d26c011faa1a2c8591b9f14bba05900"
+    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.12/bostil-config-1.1.12.zip",
+    "sha256": "78330e476858121069daad1a82acc75eed22db1b5fd175a6dbf5f88372d6cc31"
   }
 }
