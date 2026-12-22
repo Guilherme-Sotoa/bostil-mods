@@ -73,7 +73,17 @@ CLIENTE_CAMINHOS = (
 )
 
 
+# Configs com "client" no nome que sao ajuste do pack, nao gosto de cada um: vao por cima de todos a cada edicao.
+POR_CIMA_CAMINHOS = (
+    # Just Enough Threads: plugins do JEI que tem de rodar na thread principal (mainThreadPlugins). Sem o do
+    # Apothic Enchanting as receitas de infusao nao aparecem no EMI (22/12/2026, decisao do Guilherme).
+    "config/justenoughthreads-client.toml",
+)
+
+
 def eh_cliente(rel):
+    if rel in POR_CIMA_CAMINHOS:
+        return False
     nome = rel.rsplit("/", 1)[-1].lower()
     if "client" in nome or "/client/" in rel.lower():
         return True
