@@ -28,6 +28,7 @@ Modpack do Guilherme e dos amigos (Minecraft 1.21.1, NeoForge). Aqui ficam o ins
 - **Não apaga nada.** Mod que saiu do pack vira `.jar.antigo` na mesma pasta (o jogo ignora).
 - A cada edição nova, põe as configs do pack por cima. As de cliente (vídeo, teclas, som, HUD, minimapa, shader, JEI, Jade) só vêm se você ainda não tiver o arquivo: o que você mudou fica como você deixou.
 - Mostra as novidades da edição no fim.
+- Se você tem o **Telinha** (o app de transmitir tela), atualiza ele também. Quem não tem não recebe nada. Se o Telinha estiver aberto, ele pede para fechar.
 
 ## Se der erro
 
@@ -50,6 +51,7 @@ python tools/publicar.py --publicar  # cria a Release v<edição> e sobe o manif
 - Mod do CurseForge vai pelo link do CDN dele; mod de fora (posto à mão) é procurado no Modrinth pelo sha1; os nossos vão como anexo da Release. Sem origem, o script para e diz qual.
 - Mod que saiu do pack: o atualizador aposenta sozinho (estava na lista anterior e não está na nova). Para pegar quem montou o pack de outro jeito, ponha o prefixo em `REMOVER` no `tools/publicar.py`.
 - Configs: tudo de `config/` e `defaultconfigs/`, menos cópias de segurança e o que é pessoal ou vem do YOSBR (`FORA_CAMINHOS`). As de cliente (`eh_cliente`, `CLIENTE_CAMINHOS`) vão em `cliente/` dentro do zip e só entram onde não existem.
+- Telinha novo: `python tools/publicar_telinha.py <Telinha-Instalador.exe> <versão>` mostra o resumo; com `--publicar` cria a Release `telinha-v<versão>` e põe o bloco `telinha` no `manifest.json`. As edições novas do pack mantêm esse bloco sozinhas.
 - O `atualizar.ps1` precisa continuar salvo em UTF-8 **com BOM**, e o `Atualizar.bat` com fim de linha CRLF.
 - Jogo aberto = o `logs\latest.log` da instância preso (o jogo segura esse arquivo enquanto roda); outra instância ou outro Java aberto não contam. `-SimularJogoAberto` finge o jogo aberto nos primeiros 15 s.
 - Teste local sem rede: `.\atualizar.ps1 -Instancia "<pasta>" -Manifesto "<manifest.json local>"` (as URLs do manifesto podem ser `file:///...`).

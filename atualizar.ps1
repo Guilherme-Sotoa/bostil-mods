@@ -41,6 +41,43 @@ function Aposentar($caminho) {
     return (Split-Path $alvo -Leaf)
 }
 
+# Telinha (app de transmitir tela dos amigos) instalado neste PC: versao, ou $null se nao tem.
+function VersaoTelinha {
+    $chaves = @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue |
+        ForEach-Object { Get-ItemProperty -LiteralPath $_.PSPath -ErrorAction SilentlyContinue } |
+        Where-Object { $_.DisplayName -like 'Telinha*' -and $_.DisplayVersion })
+    if ($chaves.Count -eq 0) { return $null }
+    try { return [version]$chaves[0].DisplayVersion } catch { return $null }
+}
+
+# Atualiza o Telinha de quem ja tem (quem nao tem nao recebe nada). Erro aqui so avisa: nao mexe no pack.
+function AtualizarTelinha($info, $tmp) {
+    if (-not $info -or -not $info.versao) { return }
+    $instalada = VersaoTelinha
+    if (-not $instalada) { return }
+    $nova = [version]$info.versao
+    if ($instalada -ge $nova) { Ok ('Telinha em dia (' + $info.versao + ')'); return }
+    Titulo ('Telinha: atualizando da ' + $instalada + ' para a ' + $info.versao)
+    try {
+        $instalador = Join-Path $tmp 'Telinha-Instalador.exe'
+        Write-Host '  baixando...'
+        Baixar $info.url $instalador
+        if ((Sha256 $instalador) -ne $info.sha256) { throw 'o arquivo baixado nao confere (sha256)' }
+        if (Get-Process -Name 'Telinha' -ErrorAction SilentlyContinue) {
+            Write-Host '  O Telinha esta aberto. Feche ele para terminar (ou feche esta janela para pular).'
+            while (Get-Process -Name 'Telinha' -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 2 }
+            Start-Sleep -Seconds 1
+        }
+        $p = Start-Process -FilePath $instalador -ArgumentList '/S' -Wait -PassThru
+        $depois = VersaoTelinha
+        if ($p.ExitCode -ne 0) { throw ('o instalador terminou com codigo ' + $p.ExitCode) }
+        if (-not $depois -or $depois -lt $nova) { throw 'a versao instalada nao mudou' }
+        Ok ('Telinha atualizado para a ' + $info.versao)
+    } catch {
+        Aviso ('Telinha nao foi atualizado: ' + $_.Exception.Message + '. O pack nao foi afetado; rode de novo depois.')
+    }
+}
+
 # O jogo segura o logs\latest.log da instancia do comeco ao fim: se nao da para abrir
 # esse arquivo sozinho, o Bostil esta aberto (outra instancia ou outro Java aberto nao contam).
 function JogoAberto($inst) {
@@ -239,7 +276,10 @@ try {
     }
     [IO.File]::WriteAllText($registro, ($reg | ConvertTo-Json -Depth 3), (New-Object Text.UTF8Encoding $false))
 
-    # 8. Resumo
+    # 8. Telinha (so para quem ja tem). Depois do registro: fechar a janela aqui nao estraga o pack.
+    AtualizarTelinha $man.telinha $tmp
+
+    # 9. Resumo
     Titulo ('Novidades da ' + $man.edicao + ':')
     foreach ($l in $man.novidades) { Write-Host ('  - ' + $l) }
     Write-Host ''

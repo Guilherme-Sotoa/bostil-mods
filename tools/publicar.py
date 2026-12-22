@@ -218,6 +218,12 @@ def montar():
         "remover": REMOVER,
         "configs": {"url": base_release + zip_config.name, "sha256": sha(zip_config)},
     }
+    # O Telinha tem Release propria (tools/publicar_telinha.py): a edicao nova so carrega o que ja esta publicado.
+    atual = RAIZ / "manifest.json"
+    if atual.exists():
+        telinha = json.loads(atual.read_text(encoding="utf-8")).get("telinha")
+        if telinha:
+            manifesto["telinha"] = telinha
     (DIST / "manifest.json").write_text(json.dumps(manifesto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Edicao {edicao} ({loader}): {len(itens)} arquivos ({len(cf_files)} do CurseForge, "
           f"{len(nossos)} nossos, {len(overrides) - len(nossos)} de fora), {len(configs)} configs "
