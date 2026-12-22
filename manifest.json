@@ -1518,5 +1518,10 @@
   "configs": {
     "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/v1.1.14/bostil-config-1.1.14.zip",
     "sha256": "21a7ebf1244d9e2fdb3b97cb59dafd40e12ee3a33ec0f306d4f3d310e3c537b9"
+  },
+  "telinha": {
+    "versao": "2.0.3",
+    "url": "https://github.com/Guilherme-Sotoa/bostil-mods/releases/download/telinha-v2.0.3/Telinha-Instalador.exe",
+    "sha256": "9df85bce63d8aec49b22a991cd1f514db494c4b4a9bfdacbab541fe3fcb2fb32"
   }
 }
